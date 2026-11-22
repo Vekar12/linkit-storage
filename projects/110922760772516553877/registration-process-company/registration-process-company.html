@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Company Registration Guide</title>
+<style>
+:root {
+  --bg: #f4f6fa;
+  --card: #ffffff;
+  --text: #172033;
+  --muted: #697386;
+  --primary: #3157c8;
+  --border: #e3e7ef;
+  --green: #16845b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+header {
+  background: #172b55;
+  color: white;
+  padding: 42px 7%;
+}
+header p { color: #d6def2; margin-bottom: 0; }
+header h1 { font-size: 30px; margin: 0; }
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 25px 18px 60px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 23px;
+  margin-bottom: 20px;
+}
+h2 { font-size: 21px; margin-top: 0; }
+h3 { font-size: 16px; margin-bottom: 8px; }
+p, li { font-size: 14px; }
+.muted { color: var(--muted); }
+.tag {
+  display: inline-block;
+  background: #eaf0ff;
+  color: #3157c8;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+.websites {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 12px;
+}
+.site {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.steps {
+  border-left: 3px solid #d9e2ff;
+  margin-left: 12px;
+  padding-left: 22px;
+}
+.step {
+  position: relative;
+  padding: 2px 0 18px;
+}
+.step:before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 7px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.step h3 { margin-top: 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th, td {
+  padding: 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+th { background: #f5f7fb; }
+.checklist label {
+  display: flex;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 14px;
+  cursor: pointer;
+}
+input[type=checkbox] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--green);
+  flex-shrink: 0;
+}
+.progress {
+  height: 8px;
+  background: #e8ebf1;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+#bar {
+  height: 100%;
+  width: 0;
+  background: var(--green);
+  transition: width .2s;
+}
+.note {
+  background: #fff7e8;
+  border-left: 4px solid #e6a23c;
+  padding: 13px 16px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 20px;
+}
+@media(max-width:600px) {
+  header { padding: 30px 20px; }
+  header h1 { font-size: 24px; }
+  .card { padding: 17px; }
+  table { font-size: 12px; }
+  th, td { padding: 8px 5px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <span class="tag">INDIA · COMPANY INCORPORATION</span>
+  <h1>Private Limited Company Registration</h1>
+  <p>A practical step-by-step guide to registering a two-founder company in India.</p>
+</header>
+
+<div class="container">
+
+<section class="card">
+  <h2>01. Websites you need</h2>
+  <div class="websites">
+    <div class="site">
+      <h3>MCA Portal</h3>
+      <span class="tag">Mandatory</span>
+      <p>Company name reservation, incorporation and statutory filings.</p>
+      <a href="https://www.mca.gov.in/" target="_blank">Visit MCA →</a>
+    </div>
+    <div class="site">
+      <h3>Digital Signature Authority</h3>
+      <span class="tag">Mandatory</span>
+      <p>Find a licensed Certifying Authority to obtain DSCs.</p>
+      <a href="https://cca.gov.in/" target="_blank">Visit CCA →</a>
+    </div>
+    <div class="site">
+      <h3>IP India</h3>
+      <span class="tag">Optional</span>
+      <p>Trademark registration for company or product branding.</p>
+      <a href="https://ipindia.gov.in/" target="_blank">Visit IP India →</a>
+    </div>
+    <div class="site">
+      <h3>GST Portal</h3>
+      <span class="tag">If applicable</span>
+      <p>GST registration depending on business activity and applicable rules.</p>
+      <a href="https://www.gst.gov.in/" target="_blank">Visit GST →</a>
+    </div>
+    <div class="site">
+      <h3>Startup India</h3>
+      <span class="tag">Post-incorporation</span>
+      <p>Apply separately for DPIIT Startup Recognition if eligible.</p>
+      <a href="https://www.startupindia.gov.in/" target="_blank">Visit Startup India →</a>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>02. Prerequisites for registration</h2>
+  <p class="muted">Information and documents to arrange before starting the MCA filing.</p>
+  <h3>Company details</h3>
+  <ul>
+    <li>Company type: Private Limited Company.</li>
+    <li>Proposed company name and alternative names.</li>
+    <li>Broad business activity and main objects.</li>
+    <li>Minimum two shareholders/subscribers.</li>
+    <li>Minimum two directors.</li>
+    <li>Shareholding and initial share capital details.</li>
+    <li>Registered office address in India.</li>
+  </ul>
+  <h3>Documents for each founder/director</h3>
+  <ul>
+    <li>PAN card.</li>
+    <li>Aadhaar or other accepted identity proof.</li>
+    <li>Residential address proof, where required.</li>
+    <li>Email ID and mobile number.</li>
+    <li>Digital Signature Certificate (DSC), where required.</li>
+  </ul>
+  <h3>Registered office documents</h3>
+  <ul>
+    <li>Recent electricity bill or accepted utility bill.</li>
+    <li>Ownership proof or rent/lease agreement, as applicable.</li>
+    <li>Property owner's No Objection Certificate (NOC).</li>
+  </ul>
+  <div class="note">
+    At least one director must satisfy the Indian residency requirement under the Companies Act. The same two people can generally be shareholders and directors.
+  </div>
+</section>
+
+<section class="card">
+  <h2>03. What is required now vs later?</h2>
+  <table>
+    <thead>
+      <tr><th>Particular</th><th>Required for incorporation?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Company name</td><td>Yes</td></tr>
+      <tr><td>Shareholders and directors</td><td>Yes</td></tr>
+      <tr><td>Shareholding percentage</td><td>Yes</td></tr>
+      <tr><td>Initial share capital</td><td>Yes</td></tr>
+      <tr><td>Business activity</td><td>Yes</td></tr>
+      <tr><td>Registered office</td><td>Yes</td></tr>
+      <tr><td>Internal founder responsibilities</td><td>No</td></tr>
+      <tr><td>Product roadmap</td><td>No</td></tr>
+      <tr><td>Revenue projections</td><td>Generally no</td></tr>
+      <tr><td>Customer acquisition strategy</td><td>No</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>04. MCA registration process</h2>
+  <div class="steps">
+    <div class="step">
+      <h3>Step 1 — Create MCA account</h3>
+      <p>Visit the MCA portal and create a Business User account.</p>
+      <a href="https://www.mca.gov.in/" target="_blank">Open MCA Portal →</a>
+    </div>
+    <div class="step">
+      <h3>Step 2 — Obtain DSCs</h3>
+      <p>Obtain Digital Signature Certificates for the relevant signatories.</p>
+    </div>
+    <div class="step">
+      <h3>Step 3 — Reserve company name</h3>
+      <p>File SPICe+ Part A with the proposed company name and business activity. Keep alternatives ready.</p>
+    </div>
+    <div class="step">
+      <h3>Step 4 — Complete SPICe+ Part B</h3>
+      <p>Enter company details, registered office, directors, shareholders and share capital.</p>
+    </div>
+    <div class="step">
+      <h3>Step 5 — Complete linked forms</h3>
+      <ul>
+        <li>INC-33: e-MOA — company objectives.</li>
+        <li>INC-34: e-AOA — internal company rules.</li>
+        <li>INC-9: declarations, where applicable.</li>
+        <li>INC-35: AGILE-PRO-S — linked registrations and bank account application.</li>
+      </ul>
+    </div>
+    <div class="step">
+      <h3>Step 6 — Upload and submit</h3>
+      <p>Attach documents, digitally sign, submit the forms and pay applicable fees and stamp duty.</p>
+    </div>
+    <div class="step">
+      <h3>Step 7 — Receive incorporation certificate</h3>
+      <p>After approval, receive Certificate of Incorporation, CIN, PAN and TAN.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>05. Post-incorporation requirements</h2>
+  <table>
+    <thead>
+      <tr><th>Requirement</th><th>Timeline / purpose</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Company bank account</td><td>Activate and deposit subscription capital.</td></tr>
+      <tr><td>First auditor appointment</td><td>Within 30 days of incorporation.</td></tr>
+      <tr><td>INC-20A</td><td>Within 180 days, where applicable, before commencing business.</td></tr>
+      <tr><td>Share certificates</td><td>Issue within statutory timeline.</td></tr>
+      <tr><td>GST registration</td><td>If applicable or required.</td></tr>
+      <tr><td>Other licences</td><td>Based on business activity and state requirements.</td></tr>
+      <tr><td>DPIIT recognition</td><td>Separate application after incorporation, if eligible.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card checklist">
+  <h2>06. Your registration tracker</h2>
+  <p class="muted">Tick each item as you complete it. Your progress is calculated automatically.</p>
+  <strong id="count">0 of 12 completed</strong>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="tasks"></div>
+</section>
+
+<section class="card">
+  <h2>07. Important official references</h2>
+  <ul>
+    <li><a href="https://www.mca.gov.in/" target="_blank">Ministry of Corporate Affairs</a> — SPICe+ and company incorporation.</li>
+    <li><a href="https://www.indiacode.nic.in/" target="_blank">India Code</a> — Companies Act, 2013.</li>
+    <li><a href="https://cca.gov.in/" target="_blank">Controller of Certifying Authorities</a> — DSC information.</li>
+    <li><a href="https://www.startupindia.gov.in/" target="_blank">Startup India</a> — DPIIT recognition.</li>
+  </ul>
+  <div class="note">
+    Registration fees and stamp duty depend on company capital and state. MCA may request clarifications or additional documents. Check the latest portal requirements before filing.
+  </div>
+</section>
+
+</div>
+
+<footer>
+  India Private Limited Company Registration Guide · Informational checklist · November 2026
+</footer>
+
+<script>
+const tasks = [
+  "Decide company name and alternatives",
+  "Finalise broad business activity",
+  "Identify shareholders/subscribers",
+  "Identify proposed directors",
+  "Decide shareholding and initial capital",
+  "Arrange PAN and identity/address proofs",
+  "Obtain required DSCs",
+  "Finalise registered office address",
+  "Arrange utility bill and ownership/rent proof",
+  "Obtain property owner's NOC",
+  "Create MCA Business User account",
+  "Prepare and submit SPICe+ application"
+];
+
+const container = document.getElementById("tasks");
+
+tasks.forEach((task, i) => {
+  const label = document.createElement("label");
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.addEventListener("change", update);
+  label.appendChild(checkbox);
+  label.appendChild(document.createTextNode(task));
+  container.appendChild(label);
+});
+
+function update() {
+  const checks = [...container.querySelectorAll("input")];
+  const completed = checks.filter(c => c.checked).length;
+  document.getElementById("count").textContent =
+    completed + " of " + checks.length + " completed";
+  document.getElementById("bar").style.width =
+    (completed / checks.length * 100) + "%";
+}
+</script>
+
+</body>
+</html>
