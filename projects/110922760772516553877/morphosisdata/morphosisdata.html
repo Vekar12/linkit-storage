@@ -243,20 +243,106 @@
         .fcol a{display:block;font-size:13px;color:var(--text-on-dark-muted);margin-bottom:10px;cursor:pointer;transition:color .2s}
         .fcol a:hover{color:var(--accent)}
         .footer-bottom{grid-column:1/-1;padding-top:32px;border-top:1px solid var(--border-dark);font-size:12px;color:var(--text-on-dark-muted);display:flex;justify-content:space-between}
+
+        /* ============ HAMBURGER ============ */
+        .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;z-index:200}
+        .hamburger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:all .3s}
+        .hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+        .hamburger.open span:nth-child(2){opacity:0}
+        .hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+        /* ============ RESPONSIVE ============ */
+
+        /* Tablet */
+        @media(max-width:1024px){
+            .hero{grid-template-columns:1fr;min-height:auto;padding:100px 40px 60px;gap:40px}
+            .hero h1{font-size:42px}
+            .sec-dark,.sec-light{padding:72px 40px}
+            .g2-gap{grid-template-columns:1fr;gap:40px}
+            .g3{grid-template-columns:1fr 1fr}
+            .g4{grid-template-columns:1fr 1fr}
+            .stat-grid{grid-template-columns:repeat(2,1fr)}
+            .two-col{grid-template-columns:1fr;gap:24px}
+            .uc-grid{grid-template-columns:1fr}
+            .sector-row{flex-wrap:wrap}
+            .sector-icon{flex:0 0 33.33%;border-bottom:1px solid var(--border-dark)}
+            footer{grid-template-columns:1fr 1fr;gap:32px}
+            .footer-bottom{flex-direction:column;gap:8px}
+            nav{padding:0 24px}
+        }
+
+        /* Mobile */
+        @media(max-width:768px){
+            .hamburger{display:flex}
+            .nav-mid{
+                display:none;position:fixed;top:64px;left:0;right:0;
+                flex-direction:column;background:var(--dark);border-bottom:1px solid var(--border-dark);
+                padding:16px 24px;gap:0;border-radius:0
+            }
+            .nav-mid.open{display:flex}
+            .nav-mid a{padding:14px 0;border-bottom:1px solid var(--border-dark);border-radius:0;font-size:15px}
+            .nav-mid a:last-child{border-bottom:none}
+            .nav-cta{display:none}
+
+            .hero{padding:88px 24px 48px;gap:32px}
+            .hero h1{font-size:34px;letter-spacing:-1.5px}
+            .hero p{font-size:15px}
+            h2{font-size:30px;letter-spacing:-1px}
+            .lead{font-size:15px}
+
+            .sec-dark,.sec-light{padding:56px 24px}
+            .g3{grid-template-columns:1fr}
+            .g2{grid-template-columns:1fr}
+            .g4{grid-template-columns:1fr 1fr}
+            .stat-grid{grid-template-columns:1fr 1fr}
+            .trust-grid{grid-template-columns:1fr}
+            .principles{grid-template-columns:1fr}
+            .uc-grid{grid-template-columns:1fr}
+            .fr{grid-template-columns:1fr}
+
+            .hero-flow{padding:28px}
+            .hero-actions{flex-direction:column}
+            .hero-actions .btn{width:100%;justify-content:center}
+
+            .sector-row{flex-wrap:wrap}
+            .sector-icon{flex:0 0 50%;padding:20px 12px;border-bottom:1px solid var(--border-dark)}
+
+            .img-block.tall{height:260px}
+            .img-block.med{height:200px}
+
+            footer{grid-template-columns:1fr 1fr;gap:24px;padding:40px 24px}
+            .footer-brand{grid-column:1/-1}
+            .footer-bottom{flex-direction:column;gap:6px}
+        }
+
+        /* Small mobile */
+        @media(max-width:480px){
+            .hero h1{font-size:28px;letter-spacing:-1px}
+            h2{font-size:26px}
+            .g4{grid-template-columns:1fr}
+            .stat-grid{grid-template-columns:1fr}
+            .sector-icon{flex:0 0 50%}
+            .sector-icon .icon-circle{width:40px;height:40px;font-size:16px}
+            nav{padding:0 16px}
+            .sec-dark,.sec-light{padding:48px 16px}
+            .hero{padding:80px 16px 40px}
+            footer{padding:32px 16px}
+        }
     </style>
 </head>
 <body>
 
 <nav>
     <span class="logo">Morphosis<span>.</span></span>
-    <div class="nav-mid">
-        <a onclick="show('home')" class="active" id="nav-home">Home</a>
-        <a onclick="show('platform')" id="nav-platform">Platform</a>
-        <a onclick="show('sectors')" id="nav-sectors">Sectors</a>
-        <a onclick="show('enterprise')" id="nav-enterprise">Enterprise</a>
-        <a onclick="show('partners')" id="nav-partners">Partners</a>
-        <a onclick="show('insights')" id="nav-insights">Insights</a>
-        <a onclick="show('about')" id="nav-about">About</a>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+    <div class="nav-mid" id="navMenu">
+        <a onclick="show('home');closeMenu()" class="active" id="nav-home">Home</a>
+        <a onclick="show('platform');closeMenu()" id="nav-platform">Platform</a>
+        <a onclick="show('sectors');closeMenu()" id="nav-sectors">Sectors</a>
+        <a onclick="show('enterprise');closeMenu()" id="nav-enterprise">Enterprise</a>
+        <a onclick="show('partners');closeMenu()" id="nav-partners">Partners</a>
+        <a onclick="show('insights');closeMenu()" id="nav-insights">Insights</a>
+        <a onclick="show('about');closeMenu()" id="nav-about">About</a>
     </div>
     <a onclick="show('enterprise')" class="nav-cta">Get Access</a>
 </nav>
@@ -762,6 +848,14 @@ function show(page){
     document.getElementById('page-'+page).classList.add('active');
     var n=document.getElementById('nav-'+page);if(n)n.classList.add('active');
     window.scrollTo(0,0);
+}
+function toggleMenu(){
+    document.getElementById('navMenu').classList.toggle('open');
+    document.querySelector('.hamburger').classList.toggle('open');
+}
+function closeMenu(){
+    document.getElementById('navMenu').classList.remove('open');
+    document.querySelector('.hamburger').classList.remove('open');
 }
 </script>
 
