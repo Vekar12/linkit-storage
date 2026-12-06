@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morphosis — AI Infrastructure Built on Real-World Engineering Data</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --dark:#1C1C1E;--dark2:#2A2A2C;--dark3:#3A3A3C;
+            --light:#F2F2F7;--light2:#E5E5EA;--light3:#FAFAFA;--white:#FFF;
+            --accent:#00C9A7;--accent-hover:#00B396;--accent-soft:rgba(0,201,167,.1);--accent-glow:rgba(0,201,167,.2);
+            --text-dark:#1C1C1E;--text-gray:#6B6B6B;--text-light-gray:#8E8E93;
+            --text-on-dark:#FFFFFF;--text-on-dark-muted:#A1A1A6;
+            --border-dark:#3A3A3C;--border-light:#D1D1D6;
+        }
+        html{scroll-behavior:smooth}
+        body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--dark);color:var(--text-on-dark);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-size:15px;line-height:1.6}
+        a{color:inherit;text-decoration:none}
+        img{max-width:100%;display:block}
+
+        /* NAV */
+        nav{position:fixed;top:0;width:100%;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:0 48px;height:64px;background:rgba(28,28,30,.85);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border-dark)}
+        .logo{font-size:17px;font-weight:700;letter-spacing:-.3px;color:#fff}
+        .logo span{color:var(--accent)}
+        .nav-mid{display:flex;gap:4px;background:var(--dark2);border-radius:10px;padding:4px}
+        .nav-mid a{font-size:13px;color:var(--text-on-dark-muted);padding:7px 14px;border-radius:7px;cursor:pointer;transition:all .2s}
+        .nav-mid a:hover{color:#fff}
+        .nav-mid a.active{background:var(--dark3);color:#fff}
+        .nav-cta{font-size:13px;font-weight:600;padding:9px 20px;background:var(--accent);color:var(--dark);border-radius:20px;cursor:pointer;transition:all .2s}
+        .nav-cta:hover{background:var(--accent-hover);box-shadow:0 4px 20px var(--accent-glow)}
+
+        /* PAGES */
+        .page{display:none}.page.active{display:block}
+
+        /* DARK SECTION */
+        .sec-dark{padding:96px 64px;background:var(--dark);color:var(--text-on-dark)}
+        .sec-dark h2{color:#fff}
+        .sec-dark p{color:var(--text-on-dark-muted)}
+
+        /* LIGHT SECTION */
+        .sec-light{padding:96px 64px;background:var(--light);color:var(--text-dark)}
+        .sec-light h2{color:var(--text-dark)}
+        .sec-light p{color:var(--text-gray)}
+        .sec-light .sec-label{color:var(--accent)}
+
+        /* SECTION LABELS */
+        .sec-label{font-size:13px;color:var(--accent);margin-bottom:16px;font-weight:600;display:flex;align-items:center;gap:8px;letter-spacing:.3px}
+        .sec-label::before{content:'◇';font-size:11px}
+
+        /* HEADINGS */
+        h2{font-size:42px;font-weight:700;letter-spacing:-1.5px;line-height:1.1;margin-bottom:16px}
+        h2 em{font-style:normal;color:var(--accent)}
+        .lead{font-size:17px;line-height:1.65;max-width:520px;margin-bottom:48px}
+
+        /* ============ HERO ============ */
+        .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:100px 64px 64px;gap:56px;background:var(--dark)}
+        .hero-label{font-size:13px;color:var(--accent);margin-bottom:20px;font-weight:600;display:flex;align-items:center;gap:8px}
+        .hero-label::before{content:'◇'}
+        .hero h1{font-size:52px;font-weight:800;letter-spacing:-2.5px;line-height:1.08;margin-bottom:24px;color:#fff}
+        .hero h1 em{font-style:normal;color:var(--accent)}
+        .hero p{font-size:17px;color:var(--text-on-dark-muted);line-height:1.7;max-width:460px;margin-bottom:36px}
+        .hero-actions{display:flex;gap:12px}
+
+        /* Buttons */
+        .btn{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:12px 28px;border-radius:24px;cursor:pointer;border:none;font-family:inherit;transition:all .25s}
+        .btn-accent{background:var(--accent);color:var(--dark)}
+        .btn-accent:hover{background:var(--accent-hover);box-shadow:0 4px 24px var(--accent-glow)}
+        .btn-outline-dark{background:transparent;border:1.5px solid var(--border-dark);color:var(--text-on-dark-muted)}
+        .btn-outline-dark:hover{border-color:#fff;color:#fff}
+        .btn-outline-light{background:transparent;border:1.5px solid var(--border-light);color:var(--text-gray)}
+        .btn-outline-light:hover{border-color:var(--text-dark);color:var(--text-dark)}
+        .btn-dark{background:var(--dark);color:#fff;border:none}
+        .btn-dark:hover{background:#000}
+
+        /* Hero visual — flow diagram */
+        .hero-flow{background:var(--dark2);border:1px solid var(--border-dark);border-radius:16px;padding:40px;position:relative}
+        .flow-title{font-size:12px;color:var(--text-on-dark-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:28px;font-weight:500}
+        .flow-steps{display:flex;flex-direction:column;gap:0;position:relative}
+        .flow-step{display:flex;align-items:center;gap:16px;padding:14px 0;position:relative}
+        .flow-dot{width:12px;height:12px;border-radius:50%;background:var(--accent);flex-shrink:0;position:relative;z-index:1}
+        .flow-line{position:absolute;left:5px;top:26px;bottom:-14px;width:2px;background:linear-gradient(to bottom,var(--accent),var(--border-dark))}
+        .flow-step:last-child .flow-line{display:none}
+        .flow-content h4{font-size:14px;font-weight:600;color:#fff;margin-bottom:2px}
+        .flow-content p{font-size:12px;color:var(--text-on-dark-muted)}
+
+        /* Sector icon row */
+        .sector-row{display:flex;gap:0;margin-top:48px;border-top:1px solid var(--border-dark)}
+        .sector-icon{flex:1;padding:24px 16px;text-align:center;border-right:1px solid var(--border-dark);transition:background .2s;cursor:default}
+        .sector-icon:last-child{border-right:none}
+        .sector-icon:hover{background:var(--dark2)}
+        .sector-icon .icon-circle{width:48px;height:48px;border-radius:12px;background:var(--dark2);border:1px solid var(--border-dark);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+        .sector-icon.live .icon-circle{border-color:var(--accent);background:var(--accent-soft)}
+        .sector-icon span{font-size:12px;color:var(--text-on-dark-muted);font-weight:500}
+        .sector-icon.live span{color:var(--accent)}
+        .sector-badge{font-size:9px;background:var(--accent);color:var(--dark);padding:2px 6px;border-radius:8px;font-weight:700;margin-left:4px;vertical-align:middle}
+
+        /* ============ GRIDS ============ */
+        .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+        .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+        .g2-gap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+        .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+
+        /* ============ CARDS (dark bg) ============ */
+        .card-d{padding:32px 28px;background:var(--dark2);border:1px solid var(--border-dark);border-radius:14px;transition:all .25s}
+        .card-d:hover{border-color:var(--accent);background:var(--dark3)}
+        .card-d .card-label{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:14px}
+        .card-d h3{font-size:18px;font-weight:600;color:#fff;margin-bottom:8px}
+        .card-d p{font-size:14px;color:var(--text-on-dark-muted);line-height:1.6}
+        .card-link{display:inline-flex;align-items:center;gap:4px;margin-top:16px;font-size:13px;color:var(--accent);font-weight:600;transition:gap .2s}
+        .card-link:hover{gap:8px}
+        .card-link::after{content:'→'}
+
+        /* ============ CARDS (light bg) ============ */
+        .card-l{padding:32px 28px;background:var(--white);border:1px solid var(--border-light);border-radius:14px;transition:all .25s}
+        .card-l:hover{border-color:var(--accent);box-shadow:0 4px 24px rgba(0,0,0,.06)}
+        .card-l .card-label{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:14px}
+        .card-l h3{font-size:18px;font-weight:600;color:var(--text-dark);margin-bottom:8px}
+        .card-l p{font-size:14px;color:var(--text-gray);line-height:1.6}
+        .card-l .icon-box{width:44px;height:44px;border-radius:10px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:18px;color:var(--accent)}
+
+        /* ============ STAT GRID ============ */
+        .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border-radius:14px;overflow:hidden;margin-top:48px}
+        .stat-item{padding:32px 24px;text-align:center}
+        .stat-item.on-dark{background:var(--dark2)}
+        .stat-item.on-light{background:var(--white);border:1px solid var(--border-light)}
+        .stat-num{font-size:36px;font-weight:800;color:var(--accent);margin-bottom:4px;letter-spacing:-1px}
+        .stat-label{font-size:12px;color:var(--text-on-dark-muted);font-weight:500}
+        .stat-item.on-light .stat-label{color:var(--text-gray)}
+
+        /* ============ IMAGE BLOCKS ============ */
+        .img-block{border-radius:16px;overflow:hidden;position:relative;background:var(--dark2);border:1px solid var(--border-dark)}
+        .img-block img{width:100%;height:100%;object-fit:cover;opacity:.6;transition:opacity .3s}
+        .img-block:hover img{opacity:.75}
+        .img-block.tall{height:400px}
+        .img-block.med{height:300px}
+        .img-caption{position:absolute;bottom:0;left:0;right:0;padding:20px 24px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+        .img-caption p{font-size:13px;color:var(--text-on-dark-muted)}
+        .img-tags{display:flex;flex-wrap:wrap;gap:6px;position:absolute;bottom:20px;left:20px}
+        .img-tag{background:rgba(0,201,167,.15);backdrop-filter:blur(12px);padding:5px 12px;border-radius:8px;font-size:11px;color:var(--accent);font-weight:600;border:1px solid rgba(0,201,167,.2)}
+
+        /* ============ TWO COL ============ */
+        .two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+        .two-col p{font-size:16px;line-height:1.75}
+        .sec-dark .two-col strong{color:#fff}
+        .sec-light .two-col strong{color:var(--text-dark)}
+
+        /* ============ STEPS ============ */
+        .steps{counter-reset:step;max-width:560px}
+        .step{display:flex;gap:24px;padding:28px 0;border-bottom:1px solid var(--border-dark)}
+        .sec-light .step{border-color:var(--border-light)}
+        .step::before{counter-increment:step;content:counter(step,decimal-leading-zero);font-size:14px;color:var(--accent);min-width:28px;padding-top:2px;font-weight:700}
+        .step h4{font-size:16px;font-weight:600;margin-bottom:4px}
+        .sec-dark .step h4{color:#fff}
+        .sec-light .step h4{color:var(--text-dark)}
+        .step p{font-size:14px;line-height:1.55}
+        .sec-dark .step p{color:var(--text-on-dark-muted)}
+        .sec-light .step p{color:var(--text-gray)}
+
+        /* ============ TRUST ============ */
+        .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+        .trust-item{padding:28px;border-radius:14px}
+        .trust-item.on-dark{background:var(--dark2);border:1px solid var(--border-dark)}
+        .trust-item.on-light{background:var(--white);border:1px solid var(--border-light)}
+        .trust-item .t-icon{width:36px;height:36px;border-radius:8px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:16px;color:var(--accent)}
+        .trust-item h4{font-size:14px;font-weight:600;margin-bottom:6px}
+        .sec-dark .trust-item h4{color:#fff}
+        .sec-light .trust-item h4{color:var(--text-dark)}
+        .trust-item p{font-size:13px;line-height:1.5}
+
+        /* ============ INSIGHTS ============ */
+        .ins-card{padding:28px;border-radius:14px;transition:all .25s;cursor:default}
+        .ins-card.on-dark{background:var(--dark2);border:1px solid var(--border-dark)}
+        .ins-card.on-dark:hover{border-color:var(--accent)}
+        .ins-card.on-light{background:var(--white);border:1px solid var(--border-light)}
+        .ins-card.on-light:hover{border-color:var(--accent)}
+        .ins-tag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:4px 10px;border-radius:6px;margin-bottom:12px;background:var(--accent-soft);color:var(--accent)}
+        .ins-card h3{font-size:17px;font-weight:600;margin-bottom:6px}
+        .sec-dark .ins-card h3{color:#fff}
+        .sec-light .ins-card h3{color:var(--text-dark)}
+        .ins-card p{font-size:13px;line-height:1.55}
+
+        /* ============ FAQ ============ */
+        .faq{max-width:580px}
+        .faq-item{padding:24px 0}
+        .sec-dark .faq-item{border-bottom:1px solid var(--border-dark)}
+        .sec-light .faq-item{border-bottom:1px solid var(--border-light)}
+        .faq-item h4{font-size:15px;font-weight:600;margin-bottom:6px}
+        .sec-dark .faq-item h4{color:#fff}
+        .sec-light .faq-item h4{color:var(--text-dark)}
+        .faq-item p{font-size:14px;line-height:1.55}
+
+        /* ============ ABOUT ============ */
+        .about-text{max-width:600px}
+        .about-text p{font-size:17px;line-height:1.8;margin-bottom:24px}
+
+        /* ============ USE CASES ============ */
+        .uc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+        .uc-item{padding:32px;border-radius:14px;transition:all .25s}
+        .uc-item.on-dark{background:var(--dark2);border:1px solid var(--border-dark)}
+        .uc-item.on-dark:hover{border-color:var(--accent)}
+        .uc-item.on-light{background:var(--white);border:1px solid var(--border-light)}
+        .uc-item.on-light:hover{border-color:var(--accent)}
+        .uc-label{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px;font-weight:700}
+        .uc-item h3{font-size:16px;font-weight:600;margin-bottom:8px}
+        .sec-dark .uc-item h3{color:#fff}
+        .sec-light .uc-item h3{color:var(--text-dark)}
+        .uc-item p{font-size:13px;line-height:1.55}
+
+        /* ============ PRINCIPLES ============ */
+        .principles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+        .principle{padding:32px;border-radius:14px}
+        .principle.on-dark{background:var(--dark2);border:1px solid var(--border-dark)}
+        .principle.on-light{background:var(--white);border:1px solid var(--border-light)}
+        .principle h4{font-size:15px;font-weight:600;margin-bottom:6px}
+        .principle p{font-size:14px;line-height:1.6}
+
+        /* ============ FORM ============ */
+        .form-wrap{max-width:480px}
+        .fg{margin-bottom:18px}
+        .fg label{display:block;font-size:13px;margin-bottom:6px;font-weight:500}
+        .sec-dark .fg label{color:var(--text-on-dark-muted)}
+        .sec-light .fg label{color:var(--text-gray)}
+        .fg input,.fg select,.fg textarea{width:100%;border-radius:10px;padding:11px 14px;font-size:14px;font-family:inherit;outline:none;transition:border .2s}
+        .sec-dark .fg input,.sec-dark .fg select,.sec-dark .fg textarea{background:var(--dark2);border:1px solid var(--border-dark);color:#fff}
+        .sec-light .fg input,.sec-light .fg select,.sec-light .fg textarea{background:var(--white);border:1px solid var(--border-light);color:var(--text-dark)}
+        .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+        .fg textarea{min-height:80px;resize:vertical}
+        .fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+        .form-btn{width:100%;padding:12px;background:var(--accent);color:var(--dark);border:none;border-radius:24px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:4px;transition:all .25s}
+        .form-btn:hover{background:var(--accent-hover);box-shadow:0 4px 20px var(--accent-glow)}
+        .form-note{font-size:12px;text-align:center;margin-top:10px}
+        .sec-dark .form-note{color:var(--text-on-dark-muted)}
+        .sec-light .form-note{color:var(--text-gray)}
+
+        /* ============ FOOTER ============ */
+        footer{padding:56px 64px;background:var(--dark);border-top:1px solid var(--border-dark);display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+        .footer-brand .name{font-size:17px;font-weight:700;color:#fff;margin-bottom:8px}
+        .footer-brand .name span{color:var(--accent)}
+        .footer-brand p{font-size:13px;color:var(--text-on-dark-muted);max-width:260px;line-height:1.5}
+        .fcol h4{font-size:11px;color:var(--text-on-dark-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px;font-weight:600}
+        .fcol a{display:block;font-size:13px;color:var(--text-on-dark-muted);margin-bottom:10px;cursor:pointer;transition:color .2s}
+        .fcol a:hover{color:var(--accent)}
+        .footer-bottom{grid-column:1/-1;padding-top:32px;border-top:1px solid var(--border-dark);font-size:12px;color:var(--text-on-dark-muted);display:flex;justify-content:space-between}
+    </style>
+</head>
+<body>
+
+<nav>
+    <span class="logo">Morphosis<span>.</span></span>
+    <div class="nav-mid">
+        <a onclick="show('home')" class="active" id="nav-home">Home</a>
+        <a onclick="show('platform')" id="nav-platform">Platform</a>
+        <a onclick="show('sectors')" id="nav-sectors">Sectors</a>
+        <a onclick="show('enterprise')" id="nav-enterprise">Enterprise</a>
+        <a onclick="show('partners')" id="nav-partners">Partners</a>
+        <a onclick="show('insights')" id="nav-insights">Insights</a>
+        <a onclick="show('about')" id="nav-about">About</a>
+    </div>
+    <a onclick="show('enterprise')" class="nav-cta">Get Access</a>
+</nav>
+
+<!-- ============================= HOME ============================= -->
+<div class="page active" id="page-home">
+
+    <!-- HERO -->
+    <div class="hero">
+        <div>
+            <div class="hero-label">Morphosis Advanced Technologies</div>
+            <h1>AI infrastructure built on <em>real-world</em> engineering data.</h1>
+            <p>We build training environments, curated datasets, and evaluation benchmarks from real engineering project data — across disciplines.</p>
+            <div class="hero-actions">
+                <a onclick="show('enterprise')" class="btn btn-accent">For AI Companies</a>
+                <a onclick="show('partners')" class="btn btn-outline-dark">For Engineering Firms</a>
+            </div>
+        </div>
+        <div class="hero-flow">
+            <div class="flow-title">How Morphosis Works</div>
+            <div class="flow-steps">
+                <div class="flow-step">
+                    <div class="flow-dot"></div><div class="flow-line"></div>
+                    <div class="flow-content"><h4>Engineering Firms</h4><p>Share anonymized project files</p></div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-dot"></div><div class="flow-line"></div>
+                    <div class="flow-content"><h4>Morphosis Curates</h4><p>Process, anonymize, structure</p></div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-dot"></div><div class="flow-line"></div>
+                    <div class="flow-content"><h4>AI-Ready Output</h4><p>Datasets, RL environments, benchmarks</p></div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-dot"></div>
+                    <div class="flow-content"><h4>AI Companies Build</h4><p>Train, fine-tune, evaluate engineering AI</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTOR ICON ROW -->
+    <div class="sector-row">
+        <div class="sector-icon live" onclick="show('sectors')">
+            <div class="icon-circle">🏗</div>
+            <span>Structural<span class="sector-badge">LIVE</span></span>
+        </div>
+        <div class="sector-icon">
+            <div class="icon-circle">🛣</div>
+            <span>Civil & Infra</span>
+        </div>
+        <div class="sector-icon">
+            <div class="icon-circle">⛰</div>
+            <span>Geotechnical</span>
+        </div>
+        <div class="sector-icon">
+            <div class="icon-circle">🔧</div>
+            <span>MEP</span>
+        </div>
+        <div class="sector-icon">
+            <div class="icon-circle">🏭</div>
+            <span>Manufacturing</span>
+        </div>
+        <div class="sector-icon">
+            <div class="icon-circle">⚙</div>
+            <span>Mechanical</span>
+        </div>
+    </div>
+
+    <!-- PRODUCTS (light section) -->
+    <div class="sec-light">
+        <div class="sec-label">Platform</div>
+        <h2>Three products powering the next generation of <em>engineering AI</em>.</h2>
+        <p class="lead" style="color:var(--text-gray)">Environments to train in. Datasets to learn from. Benchmarks to measure against.</p>
+        <div class="g3">
+            <div class="card-l">
+                <div class="icon-box">📐</div>
+                <div class="card-label">PName1</div>
+                <h3>RL Environments</h3>
+                <p>AI agents learn real engineering design decisions in physics-grounded environments built from actual project data.</p>
+                <a onclick="show('platform')" class="card-link" style="color:var(--accent)">Learn more</a>
+            </div>
+            <div class="card-l">
+                <div class="icon-box">📊</div>
+                <div class="card-label">PName2</div>
+                <h3>Curated Datasets</h3>
+                <p>Anonymized, structured, AI-ready collections of engineering project files — cleaned and annotated by our engineering team.</p>
+                <a onclick="show('platform')" class="card-link" style="color:var(--accent)">Learn more</a>
+            </div>
+            <div class="card-l">
+                <div class="icon-box">📏</div>
+                <div class="card-label">PName3</div>
+                <h3>Evaluation Benchmarks</h3>
+                <p>Standardized evaluation for engineering AI. Test your models against real-world data and publish your scores.</p>
+                <a onclick="show('platform')" class="card-link" style="color:var(--accent)">Learn more</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- THE GAP (dark section with image) -->
+    <div class="sec-dark">
+        <div class="g2-gap">
+            <div class="img-block tall">
+                <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80" alt="Engineer working">
+                <div class="img-tags">
+                    <span class="img-tag">ETABS Models</span>
+                    <span class="img-tag">STAAD Analysis</span>
+                    <span class="img-tag">BIM / Revit</span>
+                    <span class="img-tag">Design Reports</span>
+                </div>
+            </div>
+            <div>
+                <div class="sec-label">The gap</div>
+                <h2>Engineering expertise is <em>invisible</em> to AI.</h2>
+                <p style="font-size:16px;line-height:1.7;margin-top:20px;color:var(--text-on-dark-muted)">AI is transforming every industry. But engineering — the discipline that builds our physical world — remains starved of real training data.</p>
+                <p style="font-size:16px;line-height:1.7;margin-top:16px;color:var(--text-on-dark-muted)">Engineering firms create millions of design files every year. Each captures real-world judgment that textbooks and synthetic simulations cannot replicate.</p>
+                <p style="font-size:16px;line-height:1.7;margin-top:16px;color:#fff;font-weight:500">Morphosis builds the infrastructure to bring this knowledge into the AI ecosystem.</p>
+            </div>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-item on-dark"><div class="stat-num">—</div><div class="stat-label">Partner Engineering Firms</div></div>
+            <div class="stat-item on-dark"><div class="stat-num">—</div><div class="stat-label">Datasets Curated</div></div>
+            <div class="stat-item on-dark"><div class="stat-num">6</div><div class="stat-label">Engineering Sectors</div></div>
+            <div class="stat-item on-dark"><div class="stat-num">—</div><div class="stat-label">AI Companies Served</div></div>
+        </div>
+    </div>
+
+    <!-- TWO AUDIENCES (light section) -->
+    <div class="sec-light">
+        <div class="sec-label">Who we serve</div>
+        <div class="g2" style="gap:16px">
+            <a onclick="show('enterprise')" class="card-l" style="cursor:pointer">
+                <div class="card-label">For AI Companies</div>
+                <h3>Access curated engineering datasets and training environments for your AI products.</h3>
+                <span class="card-link" style="color:var(--accent)">Explore</span>
+            </a>
+            <a onclick="show('partners')" class="card-l" style="cursor:pointer">
+                <div class="card-label">For Engineering Firms</div>
+                <h3>Partner with us. Your anonymized project data earns ongoing licensing revenue.</h3>
+                <span class="card-link" style="color:var(--accent)">Partner with us</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- INSIGHT (dark) -->
+    <div class="sec-dark" style="padding:64px 64px">
+        <div class="sec-label">Latest insight</div>
+        <div class="g3">
+            <div class="ins-card on-dark" onclick="show('insights')" style="cursor:pointer">
+                <div class="ins-tag">Report</div>
+                <h3>The Case for Real-World Engineering Data in AI Training</h3>
+                <p>Why the best engineering AI won't emerge from synthetic data alone.</p>
+            </div>
+            <div class="ins-card on-dark" onclick="show('insights')" style="cursor:pointer">
+                <div class="ins-tag">Research</div>
+                <h3>Indian Engineering Data: Characteristics for Global AI</h3>
+                <p>IS codes, seismic diversity, building typology — the richest untapped source.</p>
+            </div>
+            <div class="ins-card on-dark" onclick="show('insights')" style="cursor:pointer">
+                <div class="ins-tag">Blog</div>
+                <h3>How Engineering Files Become AI Training Data</h3>
+                <p>The transformation pipeline from project files to structured training environments.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================= PLATFORM ============================= -->
+<div class="page" id="page-platform">
+    <div class="hero" style="min-height:70vh">
+        <div>
+            <div class="hero-label">Platform</div>
+            <h1>Environments. Datasets. <em>Benchmarks.</em></h1>
+            <p>Three products that make real-world engineering knowledge accessible to AI — grounded in actual project data from engineering firms.</p>
+            <a onclick="show('enterprise')" class="btn btn-accent">Request Access</a>
+        </div>
+        <div class="img-block tall">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80" alt="Infrastructure">
+            <div class="img-caption"><p>Infrastructure built for engineering-scale data</p></div>
+        </div>
+    </div>
+
+    <div class="sec-light">
+        <div class="g2-gap">
+            <div>
+                <div class="sec-label">PName1</div>
+                <h2>RL <em>Environments</em></h2>
+                <p style="font-size:16px;color:var(--text-gray);line-height:1.7;margin-top:16px">Training environments where AI agents learn engineering design decisions by practicing on real-world project scenarios.</p>
+                <p style="font-size:16px;color:var(--text-gray);line-height:1.7;margin-top:12px">Each environment is built on thousands of actual project files. The agent sees a design problem, takes actions, and receives physics-grounded feedback.</p>
+                <p style="font-size:16px;color:var(--text-dark);line-height:1.7;margin-top:12px;font-weight:600">Gymnasium for engineering — real loads, real constraints, real design codes.</p>
+            </div>
+            <div class="img-block med" style="border-color:var(--border-light)">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" alt="Data">
+                <div class="img-caption"><p>Observation spaces, action spaces, and reward functions from real projects</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sec-dark">
+        <div class="g2-gap">
+            <div class="img-block med"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Engineering"><div class="img-caption"><p>Curated from partner engineering firms</p></div></div>
+            <div>
+                <div class="sec-label">PName2</div>
+                <h2>Curated <em>Datasets</em></h2>
+                <p style="font-size:16px;color:var(--text-on-dark-muted);line-height:1.7;margin-top:16px">Anonymized, structured, AI-ready collections of engineering project files — analysis models, design drawings, calculation reports.</p>
+                <p style="font-size:16px;color:#fff;line-height:1.7;margin-top:12px;font-weight:500">Not scraped. Curated. Every dataset has clear provenance and format documentation.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="sec-light">
+        <div class="g2-gap">
+            <div>
+                <div class="sec-label">PName3</div>
+                <h2>Evaluation <em>Benchmarks</em></h2>
+                <p style="font-size:16px;color:var(--text-gray);line-height:1.7;margin-top:16px">Standardized evaluation tasks for engineering AI. Defined problems, ground-truth answers from real projects, and clear scoring metrics.</p>
+                <p style="font-size:16px;color:var(--text-dark);line-height:1.7;margin-top:12px;font-weight:600">The standard your models are measured against.</p>
+            </div>
+            <div class="img-block med" style="border-color:var(--border-light)">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Analytics">
+                <div class="img-caption"><p>Measure, compare, and advance engineering AI</p></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================= SECTORS ============================= -->
+<div class="page" id="page-sectors">
+    <div class="hero" style="min-height:60vh">
+        <div>
+            <div class="hero-label">Sectors</div>
+            <h1>Engineering data across <em>disciplines.</em></h1>
+            <p>We start where the data is richest and expand across engineering. Each sector gets its own datasets, environments, and benchmarks.</p>
+        </div>
+        <div class="img-block tall"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80" alt="Infrastructure"><div class="img-caption"><p>Starting with structural — expanding across all disciplines</p></div></div>
+    </div>
+
+    <div class="sec-light">
+        <div class="g2" style="gap:16px">
+            <div class="card-l" style="border-color:var(--accent);border-width:2px">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><span style="background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:12px">LIVE</span></div>
+                <h3>Structural Engineering</h3>
+                <p>RCC design, steel structures, foundations, seismic analysis, reinforcement detailing, connection design, structural optimization.</p>
+                <p style="margin-top:14px;font-size:12px;color:var(--text-gray)"><strong style="color:var(--text-dark)">Software:</strong> ETABS, STAAD.Pro, SAP2000, SAFE, Revit, AutoCAD, Tekla</p>
+                <p style="font-size:12px;color:var(--text-gray)"><strong style="color:var(--text-dark)">Codes:</strong> IS 456, IS 800, IS 1893, IS 875, IS 13920</p>
+                <p style="font-size:12px;color:var(--text-gray)"><strong style="color:var(--text-dark)">Formats:</strong> .EDB, .E2K, .STD, .SDB, .RVT, .DWG, .IFC, PDF</p>
+            </div>
+            <div class="card-l" style="opacity:.5"><h3>Civil & Infrastructure</h3><p>Roads, bridges, tunnels, dams, retaining walls, highway design. <strong>Coming soon.</strong></p></div>
+            <div class="card-l" style="opacity:.5"><h3>Geotechnical Engineering</h3><p>Soil investigation, pile design, slope stability, bearing capacity. <strong>Coming soon.</strong></p></div>
+            <div class="card-l" style="opacity:.5"><h3>MEP / Building Services</h3><p>HVAC, plumbing, electrical, fire protection, energy modeling. <strong>Coming soon.</strong></p></div>
+            <div class="card-l" style="opacity:.5"><h3>Manufacturing & Industrial</h3><p>Shop drawings, fabrication, QA/QC, industrial structures. <strong>Coming soon.</strong></p></div>
+            <div class="card-l" style="opacity:.5"><h3>Mechanical Engineering</h3><p>Machine design, thermal analysis, product engineering. <strong>Coming soon.</strong></p></div>
+        </div>
+    </div>
+
+    <div class="sec-dark">
+        <div class="sec-label">Shape our roadmap</div>
+        <h2>Which sector should we <em>expand</em> to next?</h2>
+        <p class="lead">Your input directly influences our expansion priorities.</p>
+        <div class="form-wrap">
+            <form>
+                <div class="fr"><div class="fg"><label>Sector of interest</label><input type="text" placeholder="e.g. Geotechnical, MEP..."></div><div class="fg"><label>Your role</label><select><option>Select...</option><option>Engineering firm</option><option>AI company</option><option>Researcher</option></select></div></div>
+                <div class="fg"><label>Email</label><input type="email" placeholder="you@company.com"></div>
+                <button type="submit" class="form-btn">Express Interest</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ============================= ENTERPRISE ============================= -->
+<div class="page" id="page-enterprise">
+    <div class="hero" style="min-height:70vh">
+        <div>
+            <div class="hero-label">For AI Companies</div>
+            <h1>Accelerate your <em>engineering AI.</em></h1>
+            <p>Whether you're training foundation models, building AEC software, or researching simulation — Morphosis provides the data infrastructure.</p>
+            <div class="hero-actions">
+                <a class="btn btn-accent" onclick="document.getElementById('ent-form').scrollIntoView({behavior:'smooth'})">Request Access</a>
+                <a onclick="show('platform')" class="btn btn-outline-dark">Explore Platform</a>
+            </div>
+        </div>
+        <div class="img-block tall"><img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80" alt="AI"><div class="img-caption"><p>Real engineering data for real AI products</p></div></div>
+    </div>
+
+    <div class="sec-light">
+        <div class="sec-label">Use cases</div>
+        <h2>What you can <em>build.</em></h2>
+        <div class="uc-grid" style="margin-top:40px">
+            <div class="uc-item on-light"><div class="uc-label">Foundation Models</div><h3>Fine-tune LLMs on real engineering knowledge</h3><p>Design reports and technical documentation that teach AI actual engineering reasoning.</p></div>
+            <div class="uc-item on-light"><div class="uc-label">CAD / BIM AI</div><h3>Train on actual project drawings and models</h3><p>Real DWG, RVT, and IFC files with the complexity of real projects.</p></div>
+            <div class="uc-item on-light"><div class="uc-label">RL Agents</div><h3>Build agents that learn design judgment</h3><p>Environments where agents practice real design decisions grounded in what engineers actually did.</p></div>
+            <div class="uc-item on-light"><div class="uc-label">Simulation</div><h3>Create surrogates from real FEA data</h3><p>Thousands of analysis models. Predict structural behavior in seconds.</p></div>
+            <div class="uc-item on-light"><div class="uc-label">Document AI</div><h3>Train on engineering submittals and specs</h3><p>The messy, multi-format document sets that real construction projects produce.</p></div>
+            <div class="uc-item on-light"><div class="uc-label">Benchmarks</div><h3>Evaluate against real-world engineering data</h3><p>Standardized tasks with ground-truth answers from real projects.</p></div>
+        </div>
+    </div>
+
+    <div class="sec-dark" id="ent-form">
+        <div class="sec-label">Get started</div>
+        <h2>Request <em>access.</em></h2>
+        <p class="lead">Tell us what you're building.</p>
+        <div class="form-wrap">
+            <form>
+                <div class="fr"><div class="fg"><label>Company</label><input type="text" placeholder="Company name"></div><div class="fg"><label>Your name</label><input type="text" placeholder="Full name"></div></div>
+                <div class="fg"><label>Work email</label><input type="email" placeholder="you@company.com"></div>
+                <div class="fg"><label>What are you building?</label><select><option>Select...</option><option>Training foundation models</option><option>CAD / BIM AI product</option><option>RL agents for engineering</option><option>Simulation / surrogates</option><option>Document AI</option><option>Research / benchmarking</option><option>Other</option></select></div>
+                <div class="fg"><label>Tell us more</label><textarea placeholder="Your data requirements..."></textarea></div>
+                <button type="submit" class="form-btn">Request Access</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ============================= PARTNERS ============================= -->
+<div class="page" id="page-partners">
+    <div class="hero" style="min-height:70vh">
+        <div>
+            <div class="hero-label">For Engineering Firms</div>
+            <h1>Your expertise shapes the future of <em>engineering AI.</em></h1>
+            <p>Join the Morphosis Partner Network. We work with engineering firms to bring real-world project knowledge into the AI ecosystem — securely, anonymously, on your terms.</p>
+            <a class="btn btn-accent" onclick="document.getElementById('partner-form').scrollIntoView({behavior:'smooth'})">Start Your Partnership</a>
+        </div>
+        <div class="img-block tall"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80" alt="Building"><div class="img-caption"><p>Partner firms across India and beyond</p></div></div>
+    </div>
+
+    <div class="sec-light">
+        <div class="g2-gap">
+            <div>
+                <div class="sec-label">How it works</div>
+                <h2>Four steps. <em>Your terms</em> throughout.</h2>
+                <div class="steps" style="margin-top:32px">
+                    <div class="step"><div><h4>Connect</h4><p>Tell us about your firm. We sign a mutual NDA before any data is discussed.</p></div></div>
+                    <div class="step"><div><h4>Curate</h4><p>Our engineering team reviews your sample data for quality and coverage.</p></div></div>
+                    <div class="step"><div><h4>Contribute</h4><p>Anonymized project data powers AI training environments and datasets. All identifiers removed.</p></div></div>
+                    <div class="step"><div><h4>Earn</h4><p>Ongoing licensing revenue. Full transparency on how, where, and by whom.</p></div></div>
+                </div>
+            </div>
+            <div class="img-block tall" style="border-color:var(--border-light)"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80" alt="Architecture"><div class="img-caption"><p>Your project data. Anonymized. Powering the next generation of AI.</p></div></div>
+        </div>
+    </div>
+
+    <div class="sec-dark">
+        <div class="sec-label">Our commitments</div>
+        <h2>Trust is <em>everything.</em></h2>
+        <div class="trust-grid">
+            <div class="trust-item on-dark"><div class="t-icon">🔒</div><h4>NDA-first</h4><p>Signed before you share a single file. No exceptions.</p></div>
+            <div class="trust-item on-dark"><div class="t-icon">📄</div><h4>You retain IP</h4><p>You grant a license. You do not transfer ownership.</p></div>
+            <div class="trust-item on-dark"><div class="t-icon">👤</div><h4>Anonymized by engineers</h4><p>Client names, locations, identifiers removed by our team.</p></div>
+            <div class="trust-item on-dark"><div class="t-icon">🚪</div><h4>Exit anytime</h4><p>90-day withdrawal clause. Pull your data at any time.</p></div>
+            <div class="trust-item on-dark"><div class="t-icon">📊</div><h4>Transparent revenue</h4><p>See exactly how your data is used and what it generates.</p></div>
+            <div class="trust-item on-dark"><div class="t-icon">🏗</div><h4>Engineer-to-engineer</h4><p>Your data is handled by engineers. Not data-entry operators.</p></div>
+        </div>
+    </div>
+
+    <div class="sec-light">
+        <div class="sec-label">Common questions</div>
+        <div class="faq">
+            <div class="faq-item"><h4>Who sees my data?</h4><p>Only AI companies under formal licensing agreements. Never raw — always anonymized and curated.</p></div>
+            <div class="faq-item"><h4>Will my clients find out?</h4><p>No. All client names, project names, and location identifiers are removed. The anonymization is irreversible.</p></div>
+            <div class="faq-item"><h4>What if I want to stop?</h4><p>90-day exit clause. Submit a withdrawal request and your data is removed from all active datasets.</p></div>
+            <div class="faq-item"><h4>How much can I earn?</h4><p>Depends on volume, exclusivity, and data type. We share specifics during the NDA-protected onboarding conversation.</p></div>
+            <div class="faq-item"><h4>What formats do you accept?</h4><p>ETABS, STAAD, SAP2000, SAFE, Revit, AutoCAD, Tekla, PDF reports — and expanding continuously.</p></div>
+        </div>
+    </div>
+
+    <div class="sec-dark" id="partner-form">
+        <div class="g2-gap">
+            <div>
+                <div class="sec-label">Get started</div>
+                <h2>Join the <em>Partner Network.</em></h2>
+                <p style="font-size:16px;color:var(--text-on-dark-muted);line-height:1.7;margin-top:16px;max-width:400px">Tell us about your firm. We'll reach out within 48 hours with a mutual NDA for review.</p>
+            </div>
+            <div class="form-wrap" style="max-width:100%">
+                <form>
+                    <div class="fr"><div class="fg"><label>Firm name</label><input type="text" placeholder="Company name"></div><div class="fg"><label>City / Region</label><input type="text" placeholder="e.g. Mumbai"></div></div>
+                    <div class="fr"><div class="fg"><label>Specialization</label><select><option>Select...</option><option>Structural — RCC</option><option>Structural — Steel</option><option>Foundation</option><option>Bridge / Infrastructure</option><option>Civil</option><option>MEP</option><option>Manufacturing</option><option>Mixed / General</option></select></div><div class="fg"><label>Primary software</label><input type="text" placeholder="e.g. ETABS, STAAD"></div></div>
+                    <div class="fr"><div class="fg"><label>Contact person</label><input type="text" placeholder="Full name"></div><div class="fg"><label>Email</label><input type="email" placeholder="work@company.com"></div></div>
+                    <div class="fg"><label>Phone</label><input type="tel" placeholder="+91 ..."></div>
+                    <div class="fg"><label>Upload sample (optional)</label><input type="file"></div>
+                    <div class="fg"><label>Questions or concerns?</label><textarea placeholder="Tell us anything..."></textarea></div>
+                    <button type="submit" class="form-btn">Start Your Partnership</button>
+                    <p class="form-note">We'll reach out within 48 hours with a mutual NDA.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================= INSIGHTS ============================= -->
+<div class="page" id="page-insights">
+    <div class="hero" style="min-height:50vh">
+        <div>
+            <div class="hero-label">Insights</div>
+            <h1>Research, reports, and <em>perspectives.</em></h1>
+            <p>We publish what we learn. Advancing engineering AI is a shared mission.</p>
+        </div>
+        <div class="img-block med"><img src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?w=800&q=80" alt="Research"><div class="img-caption"><p>Original research on engineering data and AI</p></div></div>
+    </div>
+
+    <div class="sec-light">
+        <div class="sec-label">Featured</div>
+        <div class="g3">
+            <div class="ins-card on-light"><div class="ins-tag">Report</div><h3>The Case for Real-World Engineering Data in AI Training</h3><p>Why the best engineering AI won't emerge from synthetic data alone.</p></div>
+            <div class="ins-card on-light"><div class="ins-tag">Research</div><h3>Indian Engineering Data: Characteristics for Global AI</h3><p>IS codes, seismic diversity, building typology — the richest untapped source.</p></div>
+            <div class="ins-card on-light"><div class="ins-tag">Research</div><h3>Real vs. Synthetic: Why Engineering AI Needs Real Data</h3><p>Comparing models trained on synthetic versus real project files.</p></div>
+        </div>
+    </div>
+
+    <div class="sec-dark">
+        <div class="sec-label">Blog</div>
+        <div class="g3">
+            <div class="ins-card on-dark"><div class="ins-tag">Blog</div><h3>How Engineering Files Become AI Training Data</h3><p>The transformation pipeline from project files to structured environments.</p></div>
+            <div class="ins-card on-dark"><div class="ins-tag">Blog</div><h3>The Rise of Construction Document AI</h3><p>AI tools that read, review, and generate engineering drawings.</p></div>
+            <div class="ins-card on-dark"><div class="ins-tag">Blog</div><h3>What Happens When an RL Agent Learns to Design</h3><p>AI agents learning design decisions through reinforcement learning.</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================= ABOUT ============================= -->
+<div class="page" id="page-about">
+    <div class="hero" style="min-height:50vh">
+        <div>
+            <div class="hero-label">About</div>
+            <h1>Built by engineers. For the <em>AI era.</em></h1>
+        </div>
+        <div class="img-block med"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="Team"><div class="img-caption"><p>Engineering expertise meets AI research</p></div></div>
+    </div>
+
+    <div class="sec-light">
+        <div class="about-text">
+            <p style="color:var(--text-gray)">The world's AI is being trained on internet text and stock photos. <strong style="color:var(--text-dark)">Engineering — the discipline that designs our buildings, bridges, and infrastructure — is barely represented in AI training data.</strong></p>
+            <p style="color:var(--text-gray)">Engineering consultancies produce millions of design files every year. Each captures real-world judgment that no textbook can replicate.</p>
+            <p style="color:var(--text-gray)"><strong style="color:var(--text-dark)">Morphosis Advanced Technologies</strong> exists to bring this knowledge into the AI ecosystem. We work with engineering firms to transform their project data into training environments, curated datasets, and evaluation benchmarks.</p>
+            <p style="color:var(--text-gray)">Our team combines engineering expertise with AI research. <strong style="color:var(--text-dark)">We understand design codes and transformer architectures.</strong></p>
+        </div>
+    </div>
+
+    <div class="sec-dark">
+        <div class="sec-label">Mission</div>
+        <h2 style="max-width:640px">Make real-world engineering knowledge accessible to AI — <em>responsibly, ethically, and at scale.</em></h2>
+    </div>
+
+    <div class="sec-light">
+        <div class="sec-label">Principles</div>
+        <div class="principles">
+            <div class="principle on-light"><h4>Engineering-first</h4><p>We're engineers who build AI infrastructure. Our team reads drawings, understands codes, and respects the craft.</p></div>
+            <div class="principle on-light"><h4>Trust over speed</h4><p>We'd rather onboard one partner properly than ten carelessly. NDA before data. Transparency before revenue.</p></div>
+            <div class="principle on-light"><h4>Real over synthetic</h4><p>Engineering AI that matters will be trained on what real engineers actually did on real projects.</p></div>
+            <div class="principle on-light"><h4>Build infrastructure</h4><p>We build the data layer that makes engineering AI possible. Our success is what others build on top of us.</p></div>
+        </div>
+    </div>
+
+    <div class="sec-dark">
+        <div class="g2-gap">
+            <div>
+                <div class="sec-label">Built in India</div>
+                <div class="about-text">
+                    <p>India's engineering ecosystem is one of the most productive and diverse on earth — driven by rapid urbanization, massive infrastructure investment, and a deep ecosystem of consultancies.</p>
+                    <p><strong style="color:#fff">Morphosis exists to ensure this expertise shapes global AI — not just global construction.</strong></p>
+                </div>
+            </div>
+            <div class="img-block med"><img src="https://images.unsplash.com/photo-1524813686514-a57563d77965?w=800&q=80" alt="India"><div class="img-caption"><p>India's engineering output — uniquely valuable for global AI</p></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================= FOOTER ============================= -->
+<footer>
+    <div class="footer-brand">
+        <div class="name">Morphosis<span>.</span></div>
+        <p>Morphosis Advanced Technologies Pvt Ltd. AI infrastructure built on real-world engineering data.</p>
+    </div>
+    <div class="fcol">
+        <h4>Platform</h4>
+        <a onclick="show('platform')">PName1</a>
+        <a onclick="show('platform')">PName2</a>
+        <a onclick="show('platform')">PName3</a>
+    </div>
+    <div class="fcol">
+        <h4>Company</h4>
+        <a onclick="show('about')">About</a>
+        <a onclick="show('insights')">Insights</a>
+        <a onclick="show('partners')">Partners</a>
+        <a onclick="show('enterprise')">Enterprise</a>
+    </div>
+    <div class="fcol">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Data Processing Agreement</a>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; 2026 Morphosis Advanced Technologies Pvt Ltd. All rights reserved.</span>
+        <span>Built in India.</span>
+    </div>
+</footer>
+
+<script>
+function show(page){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.nav-mid a').forEach(a=>a.classList.remove('active'));
+    document.getElementById('page-'+page).classList.add('active');
+    var n=document.getElementById('nav-'+page);if(n)n.classList.add('active');
+    window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
